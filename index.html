@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home - Weather Forecast</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #e3f2fd;
+            padding: 40px;
+        }
+
+        .weather-box {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            width: 300px;
+            margin: auto;
+            box-shadow: 0 4px 10px #aaa;
+        }
+
+        h1 {
+            color: #1565c0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Welcome to Home</h1>
+
+    <div class="weather-box">
+        <h2>Weather Forecast</h2>
+
+        <p id="date"></p>
+        <p id="city">Loading...</p>
+        <h2 id="temperature"></h2>
+        <p id="condition"></p>
+    </div>
+
+    <script>
+        // Display current date
+        const today = new Date();
+
+        document.getElementById("date").innerHTML =
+            today.toDateString();
+
+        // Retrieve weather data from API
+        async function getWeather() {
+
+            const apiKey = "YOUR_API_KEY";
+
+            const city = "Chennai";
+
+            const url =
+                `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
+
+            try {
+                const response = await fetch(url);
+
+                const data = await response.json();
+
+                // DOM manipulation
+                document.getElementById("city").innerHTML =
+                    data.name;
+
+                document.getElementById("temperature").innerHTML =
+                    data.main.temp + " °C";
+
+                document.getElementById("condition").innerHTML =
+                    data.weather[0].description;
+
+            } catch (error) {
+                document.getElementById("city").innerHTML =
+                    "Unable to load weather data";
+            }
+        }
+
+        // Call function
+        getWeather();
+
+    </script>
+
+</body>
+</html>
